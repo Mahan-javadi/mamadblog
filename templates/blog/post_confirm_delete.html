@@ -1,0 +1,37 @@
+
+{% block content %}
+
+<style>
+:root{background-color: #6932d8;}
+.l{color: #000000;
+        background-color: #0077B6;
+        max-width: 1200px;
+        border-radius: 25px;
+        position: relative;}
+.b{color: #000000;background-color: #ff0000;border-radius: 5px;}
+.l a {background-color: rgb(14, 210, 53);color: #000;border-radius: 5px;}
+
+
+</style>
+
+
+
+
+<section class="l">
+    <h2>حذف شود؟</h2>
+    <p>از حذف کردن "{{ object.title }}" مطمعن  هستید؟</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="b">بله</button>
+        <a href="{% url 'post-detail' object.id %}" class="btn">لغو</a>
+    </form>
+</section>
+
+
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>LOGIN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @font-face {
+          font-family: 'mamad';
+             src: url('../fonts/Mightywill.ttf') format('truetype');
+             font-weight: normal;
+             font-style: normal;
+             font-display: swap;  
+        }
+        body::before {
+            content: "";
+            background-image: url("{% static 'i/wer.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            filter: blur(1px);
+        }
+        header {
+            backdrop-filter: blur(6px);
+            padding: 10px 20px;
+            border-bottom: 2px solid #0071e3;
+        }
+         .b{
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 8px #B5179E;
+            transition: all 0.4s;
+            z-index: 1000;
+        }
+
+        .b:hover {
+            transform: scale(1.2); 
+            box-shadow: 0 6px 12px #B5179E
+        }
+
+        .b.b {
+            bottom: 30px;
+            right: 1450px;
+            background: #0071e3;
+        }
+        
+        .b.e{
+            bottom: 30px;
+            right: 30px;
+            background: #a100c2;
+        }
+        
+        .b.s {
+            bottom: 120px;
+            right: 30px;
+            background: #ff209e;
+        }
+
+        body {
+            font-family: 'mamad', Tahoma, sans-serif;
+
+            background: #1e1e1e;
+            color: #eee;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 20px;
+            backdrop-filter: blur(6px);
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+        h1 {
+            font-size: 50px;
+            text-align: center;
+            color: #1809a4;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            color: #0071e3;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(6px);
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: #eee;
+        }
+        button {
+            font-size: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #B5179E;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        a {
+            color: #0071e3;
+            text-decoration: none;
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+{% block content %}
+    <div class="container">
+        <h1>ورود</h1>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+
+        <form method="post">
+    {% csrf_token %}
+    
+    {{ form.non_field_errors }}
+    
+    <label for="id_username">نام کاربری</label>
+    <input type="text" name="username" id="id_username" placeholder="برای مثال ممد" required class="form-control">
+    
+    <label for="id_password">رمز</label>
+    <input type="password" name="password" id="id_password" placeholder="رمز خود را وارد کنید" required class="form-control">
+    
+    <button type="submit" >ورود</button>
+</form>
+        <a href="singup.html" >ثبت نام</a>
+    </div>
+{% endblock %}
+    <a href="{% url 'blog-home' %}" class="b b">
+        <i class="fas fa-home"></i>
+    </a>
+    
+
+
+</body>
+</html>

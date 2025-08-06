@@ -1,0 +1,149 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>NEW POST</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        body::before {
+            content: "";
+            background-image: url("{% static 'i/wer.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            filter: blur(1px);
+        }
+        header {
+            backdrop-filter: blur(6px); 
+            padding: 10px 20px;
+            border-bottom: 2px solid #0071e3;
+        }
+         .b{
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 8px #B5179E;
+            transition: all 0.4s;
+            z-index: 1000;
+        }
+
+        .b:hover {
+            transform: scale(1.2); 
+            box-shadow: 0 6px 12px #B5179E
+        }
+
+        .b.b {
+            bottom: 30px;
+            right: 1450px;
+            background: #0071e3;
+        }
+        
+        .b.e{
+            bottom: 30px;
+            right: 30px;
+            background: #a100c2;
+        }
+        
+        .b.s {
+            bottom: 120px;
+            right: 30px;
+            background: #ff209e;
+        }
+        body {
+
+
+            background: #1e1e1e;
+            color: #07b7a2;
+        }
+        .container {
+            backdrop-filter: blur(6px); 
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+
+            border-radius: 10px;
+            border: 1px solid #1809a4;
+        }
+        h1 {
+            text-align: center;
+            color: #1809a4;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            color: #0071e3;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(6px);
+            border: 1px solid #00ffff;
+            border-radius: 5px;
+            color: #0071e3;
+        }
+        textarea {
+            height: 200px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #B5179E;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+    </style>
+</head>
+<body>
+{% block content %}
+    <div class="container">
+
+        <h2>{% if form.instance.pk %}Edit Post{% else %}New Post{% endif %}</h2>
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="title">نام</label>
+            {{ form.title }}
+
+            <label for="content">متن</label>
+            {{ form.text }}
+
+            <button type="submit">انتشار</button>
+        </form>
+{% endblock %}
+    </div>
+    <a href="{% url 'blog-home' %}" class="b b">
+        <i class="fas fa-home"></i>
+    </a>
+    
+
+    <a href="{% url 'post-create' %}" class="b e">
+        <i class="fas fa-pencil-alt"></i>
+    </a>
+    <a href="singup.html" class="b s">
+        <i class="fas fa-user-plus"></i>
+    </a>
+</body>
+</html>

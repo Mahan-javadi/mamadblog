@@ -1,0 +1,53 @@
+#header {
+    background: linear-gradient(135deg, #000000 0%, #B5179E 100%);
+    color: white;
+    height: 60px;
+}
+
+body {
+    background-image: url('/static/i/wer.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.button, input[type="submit"] {
+    background: #c100e3;
+    color: rgb(0, 155, 157) !important;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10%;
+    transition: background 0.3s;
+}
+
+.button:hover, input[type="submit"]:hover {
+    background: #9b1010 !important;
+}
+
+
+input, textarea, select {
+    padding: 8px !important;
+    border-radius: 50px !important;
+}
+
+a:link, a:visited {
+    color: #5100ff !important;
+}
+
+table {
+
+    border-radius: 40px;
+    width: 100%;
+
+}
+
+th, td {
+    border-radius: 10px;
+    padding: 20px 20px !important;
+    border: 10px solid #5100ff !important;
+}
+
+th {
+    background: #f8f9fa !important;
+
+}

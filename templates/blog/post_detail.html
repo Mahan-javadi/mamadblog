@@ -1,0 +1,227 @@
+{% load static %}}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>POST DETAIL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @font-face {
+            font-family: 'mamad';
+            src: url('../fonts/Mightywill.ttf') format('truetype');
+        }
+
+        body::before {
+            content: "";
+            background-image: url("{% static 'i/wer.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            filter: blur(1px);
+        }
+
+        body {
+            font-family: 'mamad', Tahoma;
+            background: #1e1e1e;
+            color: #eee;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 20px;
+            backdrop-filter: blur(6px);
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+
+        h1 {
+            color: #1809a4;
+            margin-bottom: 20px;
+        }
+
+        .image {
+            margin: 20px 0;
+        }
+
+        .image img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .back-link, .action-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            text-decoration: none;
+            background: #0071e3;
+            color: #000;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        .action-btn.danger {
+            background: #B5179E;
+            color: #fff;
+        }
+
+        .b {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 8px #B5179E;
+            transition: all 0.4s;
+            z-index: 1000;
+        }
+
+        .b:hover {
+            transform: scale(1.2);
+            box-shadow: 0 6px 12px #B5179E
+        }
+
+        .b.b {
+            bottom: 30px;
+            right: 1450px;
+            background: #0071e3;
+        }
+
+        .b.e {
+            bottom: 30px;
+            right: 30px;
+            background: #a100c2;
+        }
+
+        .b.s {
+            bottom: 120px;
+            right: 30px;
+            background: #ff209e;
+        }
+
+        /* کامنت‌ها */
+        .comments-section {
+            margin-top: 50px;
+        }
+
+        .comment {
+            background: #3c3c3c;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #555;
+        }
+
+        .comment h4 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: #80ffdb;
+        }
+
+        .comment p {
+            margin: 0;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        form {
+            backdrop-filter: blur(6px);
+            margin-top: 30px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(6px);
+            color: #fff;
+            border: 1px solid #4e4e4e;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #0071e3;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005bbb;
+        }
+
+    </style>
+</head>
+<body>
+{% block content %}
+<div class="container">
+    <h1>{{ post.title }}</h1>
+<div>By {{ post.author }} on {{ post.date_posted|date:"F d, Y" }}</div>
+    <div class="image">
+        {{ form.image}}
+    </div>{{ post.text }}</p>
+
+
+    <div>
+        {% if user.is_authenticated and user == post.author %}
+        <a href="{% url 'post-update' post.id %}" class="action-btn">تغییر</a>
+        <a href="{% url 'post-delete' post.id %}" class="action-btn danger">حذف</a>
+        {% endif %}
+        <a href="{% url 'post-delete' post.id %}" class="action-btn">بازگشت</a>
+    </div>
+{% endblock %}
+    <div class="comments-section">
+        <h2>نظرات</h2>
+
+
+        <div class="comment">
+            <h4>کاربر۱</h4>
+            <p>عدل</p>
+        </div>
+        <div class="comment">
+            <h4>کاربر۲</h4>
+            <p>۷۸</p>
+        </div>
+
+
+        <form method="POST" action="">
+            <input type="text" name="name" placeholder="نام شما" required>
+            <textarea name="text" rows="4" placeholder="نظر خود را بنویسید..." required></textarea>
+            <button type="submit">ارسال نظر</button>
+        </form>
+    </div>
+</div>
+
+<a href="{% url 'blog-home' %}" class="b b">
+    <i class="fas fa-home"></i>
+</a>
+<a href="{% url 'blog-home' %}" class="b e">
+    <i class="fas fa-pencil-alt"></i>
+</a>
+<a href="{% url 'register' %}" class="b s">
+    <i class="fas fa-user-plus"></i>
+</a>
+</body>
+</html>
